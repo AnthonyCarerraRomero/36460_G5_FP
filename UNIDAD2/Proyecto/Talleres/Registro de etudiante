@@ -4,7 +4,7 @@
 #include <ctype.h>
 #include <direct.h>
 
-#define CARPETA "ESTUDIANTE_CRUD"
+#define CARPETA "ESTUDIANTE_CRUD" 
 #define ARCHIVO "ESTUDIANTE_CRUD/ESTUDIANTE CRUD.txt"
 
 typedef struct
