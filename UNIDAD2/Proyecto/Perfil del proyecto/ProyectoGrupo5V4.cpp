@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h> //para strcpy (copiar la placa al mantenimiento)
-#define RUTA "E:\\usuario2\\Documentos\\MantenimientoVehicular\\autos.txt"
+#define RUTA "E:\\usuario2\\Documentos\\MantenimientoVehicular\\autos.txt" //Hay de hacer que se cree la carpeta
 #define RUTA_MANT "E:\\usuario2\\Documentos\\MantenimientoVehicular\\mantenimientos.txt"
 #define RUTA_REV "E:\\usuario2\\Documentos\\MantenimientoVehicular\\revisiones.txt"
 
