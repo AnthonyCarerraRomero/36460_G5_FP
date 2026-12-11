@@ -2,20 +2,20 @@
 #include <stdlib.h>
 #include <direct.h> //este es para utilizar _mkdir para crear una carpeta
 #include <string.h> //para strcpy (copiar la placa al mantenimiento)
-#define RUTA "MantenimientoVehicular"
-#define ARCHIVO_RUTA "MantenimientoVehicular\\autos.txt"
-#define RUTA_MANT "MantenimientoVehicular\\mantenimientos.txt"
-#define RUTA_REV "MantenimientoVehicular\\revisiones.txt"
+#define RUTA "MantenimientoVehicular" //carpeta que se crea
+#define ARCHIVO_RUTA "MantenimientoVehicular\\autos.txt" //archivo para los vehiculos
+#define RUTA_MANT "MantenimientoVehicular\\mantenimientos.txt" //archivo para los mantenimientos
+#define RUTA_REV "MantenimientoVehicular\\revisiones.txt"m // archivo de registro de revisiones
 
 //REQ 1: esta es la estructura de los autos que se van registrando
 struct Auto
 {
     char placa[10];
-    char tipo[20]; //modificación agregada
+    char tipo[20]; //modificaciÃ³n agregada
     char marca[20];
     char modelo[20];
     int anio;
-    char color[20]; // modificación añadida
+    char color[20]; // modificaciÃ³n aÃ±adida
     float km;
 };
 
@@ -774,7 +774,7 @@ int main()
             }
             break;
         case 6:
-            //Consultar historial de mantenimientos
+            //Consultar historial de mantenimientos de los autos
             printf("\n--- HISTORIAL DE MANTENIMIENTOS ---\n");
             if (n == 0)
             {
@@ -788,11 +788,11 @@ int main()
 
                 if (pos == -1)
                 {
-                    printf("\nNo existe un vehiculo con esa placa\n");
+                    printf("\nNo existe un vehiculo con esa placa\n"); //caso cuando no existe la placa
                 }
                 else
                 {
-                    printf("\nVehiculo: %s %s (%s)\n\n", autos[pos].marca, autos[pos].modelo, autos[pos].placa);
+                    printf("\nVehiculo: %s %s (%s)\n\n", autos[pos].marca, autos[pos].modelo, autos[pos].placa); //se prosigue con el registro
                     cont = 0;
                     total = 0;
 
@@ -819,7 +819,7 @@ int main()
                     cont = 0;
                     for (i = 0; i < nr; i++)
                     {
-                        if (iguales(revs[i].placa, placaBuscada)) //función que compara dos textos letra por letra. Devuelve 1 si son idénticos y 0 si no.
+                        if (iguales(revs[i].placa, placaBuscada)) //funciÃ³n que compara dos textos letra por letra. Devuelve 1 si son idÃ©nticos y 0 si no.
                         {
                             printf("Revision: %s a los %.0f km, fecha %02d/%02d/%d\n", revs[i].tipo, revs[i].km, revs[i].dia, revs[i].mes, revs[i].anio);
                             cont++;
