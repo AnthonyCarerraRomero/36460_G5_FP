@@ -776,7 +776,7 @@ int main()
         case 6:
             //Consultar historial de mantenimientos de los autos
             printf("\n--- HISTORIAL DE MANTENIMIENTOS ---\n");
-            if (n == 0)
+            if (n == 0) // Verifica que exista al menos un vehiculo en el sistema
             {
                 printf("No hay vehiculos registrados\n");
             }
