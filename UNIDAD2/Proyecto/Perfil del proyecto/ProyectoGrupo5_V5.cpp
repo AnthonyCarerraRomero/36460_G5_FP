@@ -16,7 +16,7 @@ struct Auto
     char modelo[20];
     int anio;
     char color[20]; // modificación añadida
-    float km;
+    float km;  
 };
 
 //REQ 4: ficha de un mantenimiento, la cual se une al auto por la placa
