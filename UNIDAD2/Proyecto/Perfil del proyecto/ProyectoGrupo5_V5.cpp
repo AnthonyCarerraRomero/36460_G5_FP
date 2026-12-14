@@ -784,9 +784,9 @@ int main()
             {
                 printf("Ingrese la placa del vehiculo: ");
                 scanf("%s", placaBuscada); // guarda la placa ingresada y lo almacena en el vector placaBuscar [10]
-                pos = buscarPlaca(autos, n, placaBuscada);   // el auto debe existir
-
-                if (pos == -1)
+                pos = buscarPlaca(autos, n, placaBuscada);   // Obtiene el indice del auto; -1 si no existe
+                
+                if (pos == -1) // Obtiene el indice del auto; -1 si no existe
                 {
                     printf("\nNo existe un vehiculo con esa placa\n"); //caso cuando no existe la placa
                 }
