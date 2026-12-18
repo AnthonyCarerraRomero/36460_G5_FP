@@ -3,17 +3,17 @@
 
 struct punto
 {
-    float x; /* Coordenada x */
-    float y; /* Coordenada y */
+    float x; 
+    float y; 
 };
 
 struct poligono
 {
-    int nvert;              /* Nro de vértices */
-    struct punto vert[100]; /* Vector de vértices */
+    int nvert;              
+    struct punto vert[100]; 
 };
 
-/* Prototipo de la función */
+
 float area(struct poligono p);
 
 int main(void)
@@ -37,7 +37,7 @@ int main(void)
     return 0;
 }
 
-/* Implementación del apartado 1 */
+
 float area(struct poligono p)
 {
     float area = 0;
