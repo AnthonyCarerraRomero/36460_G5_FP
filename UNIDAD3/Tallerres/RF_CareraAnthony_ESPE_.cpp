@@ -4,8 +4,8 @@
 #include <ctype.h> //para usar isdigit y ver si algo es un numero
 #include <direct.h> //para crear la carpeta con _mkdir
 
-#define CARPETA "ESTUDIANTE_CRUD" //nombre de la carpeta
-#define ARCHIVO "ESTUDIANTE_CRUD/ESTUDIANTE CRUD.txt" //aqui se guardan los estudiantes
+#define CARPETA "ESTUDIANTE" //nombre de la carpeta
+#define ARCHIVO "ESTUDIANTE/estudiante.txt" //aqui se guardan los estudiantes
 
 //este es nuestra estructura para los datos de estudiantes
 typedef struct
@@ -136,7 +136,7 @@ void registrarEstudiante(void)
     //stdin: lee desde el teclado
     //estructura del fgets(donde_guardar, cuantos_caracteres_maximo, de_donde_leer)
     fgets(e.apellidos, sizeof(e.apellidos), stdin);
-    e.apellidos[strcspn(e.apellidos, "\n")] = '\0'; //quita el Enter que fgets dejó al final del texto
+    e.apellidos[strcspn(e.apellidos, "\n")] = '\0'; //quita el Enter que fgets dejÃ³ al final del texto
 
     printf("Ingrese nombres: ");
     fgets(e.nombres, sizeof(e.nombres), stdin);
@@ -165,7 +165,7 @@ void registrarEstudiante(void)
         return;
     }
 
-    //en esta parte lo que hace es guardar todos los datos del estudiante en el archivo de extensión .txt
+    //en esta parte lo que hace es guardar todos los datos del estudiante en el archivo de extensiÃ³n .txt
     //fprintf: escribe texto en el archivo
     fprintf(archivo,
         "%s|%s|%s|%s|%.2f|%.2f|%.2f|%.2f|%s\n",
@@ -492,12 +492,13 @@ void menu(void)
             break;
         case 5:
             printf("Saliendo...");
+
             break;
         default:
             printf("\Error de formato");
         }
 
-    }while(opc!=4);
+    }while(opc!=5);
 
 }
 int main()
