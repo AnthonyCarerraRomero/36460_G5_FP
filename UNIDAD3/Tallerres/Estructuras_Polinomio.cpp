@@ -1,29 +1,29 @@
 #include <stdio.h>
 #include <stdlib.h>
-
+//REQ1
 struct punto
 {
     float x; 
     float y; 
 };
-
+//REQ2
 struct poligono
 {
     int nvert;              
     struct punto vert[100]; 
 };
 
-
+//REQ3
 float area(struct poligono p);
 
 int main(void)
 {
     struct poligono p;
     int i;
-
+//REQ4
     printf("Introduzca el numero de vertices:\n");
     scanf("%d", &p.nvert);
-
+//REQ5
     printf("Introduzca los vertices de la forma siguiente x,y\n\n");
     for (i = 0; i < p.nvert; i++)
     {
@@ -31,7 +31,7 @@ int main(void)
         scanf("%f,%f", &p.vert[i].x, &p.vert[i].y);
 
     }
-
+//REQ6
     printf("\nEl area del poligono es:\t %f\n", area(p));
 
     return 0;
