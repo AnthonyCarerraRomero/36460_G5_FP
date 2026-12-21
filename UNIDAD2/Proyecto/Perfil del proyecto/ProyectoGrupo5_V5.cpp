@@ -774,38 +774,42 @@ int main()
             }
             break;
         case 6:
-            //Consultar historial de mantenimientos de los autos
+            // Consultar historial de mantenimientos y revisiones de un vehiculo
             printf("\n--- HISTORIAL DE MANTENIMIENTOS ---\n");
-            if (n == 0) // Verifica que exista al menos un vehiculo en el sistema
+            if (n == 0) // Verifica que exista al menos un vehiculo registrado en el sistema
             {
                 printf("No hay vehiculos registrados\n");
             }
             else
             {
                 printf("Ingrese la placa del vehiculo: ");
-                scanf("%s", placaBuscada); // guarda la placa ingresada y lo almacena en el vector placaBuscar [10]
-                pos = buscarPlaca(autos, n, placaBuscada);   // Obtiene el indice del auto; -1 si no existe
+                scanf("%s", placaBuscada); // Guarda la placa ingresada en la cadena placaBuscada
+                pos = buscarPlaca(autos, n, placaBuscada);  // Busca la placa; devuelve el indice del auto o -1 si no existe
                 
-                if (pos == -1) // Obtiene el indice del auto; -1 si no existe
+                if (pos == -1) // Si la placa no se encontro en el arreglo de autos
                 {
                     printf("\nNo existe un vehiculo con esa placa\n"); //caso cuando no existe la placa
                 }
                 else
                 {
+                    // Muestra los datos basicos del vehiculo encontrado
                     printf("\nVehiculo: %s %s (%s)\n\n", autos[pos].marca, autos[pos].modelo, autos[pos].placa); //se prosigue con el registro
-                    cont = 0;
-                    total = 0;
-
+                    cont = 0; // Reinicia el contador de servicios encontrados
+                    total = 0; // Reinicia el acumulador de costos
+                    
+                    // Recorre todos los mantenimientos registrados (nm)
                     for (i = 0; i < nm; i++)
                     {
-                        if (iguales(mants[i].placa, placaBuscada))   // solo los de esa placa
+                        if (iguales(mants[i].placa, placaBuscada))   // Verifica si el mantenimiento pertenece a esta placa
                         {
                             cont++;
+                            // Imprime numero, fecha (DD/MM/AAAA), tipo alineado a 12 espacios y costo con 2 decimales
                             printf("%d. %02d/%02d/%d  %-12s  $%.2f\n", cont, mants[i].dia, mants[i].mes, mants[i].anio, mants[i].tipo, mants[i].costo);
-                            total = total + mants[i].costo;
+                            total = total + mants[i].costo; // Acumula el costo del servicio al total
                         }
                     }
-
+                    
+                    // Muestra el resumen de mantenimientos realizados
                     if (cont == 0)
                     {
                         printf("Este vehiculo no tiene mantenimientos registrados\n");
@@ -815,17 +819,19 @@ int main()
                         printf("\nTotal de servicios: %d\n", cont);
                         printf("Total gastado: $%.2f\n", total);
                     }
-
+                    // Reinicia el contador para reutilizarlo en la busqueda de revisiones
                     cont = 0;
+                    // Recorre todas las revisiones planificadas (nr)
                     for (i = 0; i < nr; i++)
                     {
-                        if (iguales(revs[i].placa, placaBuscada)) //función que compara dos textos letra por letra. Devuelve 1 si son idénticos y 0 si no.
+                        if (iguales(revs[i].placa, placaBuscada)) // Compara la placa de la revision con la placa buscada
                         {
+                            // Muestra tipo de revision, kilometraje sin decimales y fecha programada
                             printf("Revision: %s a los %.0f km, fecha %02d/%02d/%d\n", revs[i].tipo, revs[i].km, revs[i].dia, revs[i].mes, revs[i].anio);
                             cont++;
                         }
                     }
-                    if (cont == 0)
+                    if (cont == 0) // Si no se encontro ninguna revision para esa placa
                     {
                         printf("Revisiones planificadas: ninguna\n");
                     }
